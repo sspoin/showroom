@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<!-- =====================================================
+     index.html : هيكل الصفحة فقط
+     المحتوى يُرسم من ملفات js، والشكل من ملفات css
+     ===================================================== -->
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#050a14">
+  <meta name="description" content="معرض بطاريات وإنفرترات LVTOPSUN للتجار. اختر المنتجات وحدد العدد وأرسل القائمة عبر واتساب.">
+  <title>معرض LVTOPSUN</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+
+  <!-- ===== الشريط العلوي ===== -->
+  <header class="top">
+    <a class="brand" href="#/" id="brand"></a>
+    <button class="prepare" id="openOrder" type="button">
+      <span>تجهيز المنتجات</span>
+      <b id="cartCount">0</b>
+    </button>
+  </header>
+
+  <!-- ===== هنا تظهر الصفحات : الرئيسية، القسم، المنتج ===== -->
+  <main id="view"></main>
+
+  <footer id="footer"></footer>
+
+  <!-- ===== نافذة تجهيز المنتجات ===== -->
+  <dialog class="sheet" id="orderSheet" aria-labelledby="orderHeading">
+    <div class="sheet-head">
+      <h2 id="orderHeading">تجهيز المنتجات</h2>
+      <button class="round" id="closeOrder" type="button" aria-label="إغلاق"></button>
+    </div>
+    <div class="sheet-body" id="orderList"></div>
+    <div class="sheet-foot" id="orderFoot">
+      <p class="total">المجموع <b id="orderTotal">0</b> قطعة</p>
+      <a class="send" id="sendOrder" target="_blank" rel="noopener">إرسال القائمة عبر واتساب</a>
+      <button class="plain" id="copyOrder" type="button">نسخ القائمة فقط</button>
+    </div>
+  </dialog>
+
+  <!-- ===== رسالة صغيرة مثل: تم النسخ ===== -->
+  <div class="toast" id="toast" role="status" popover="manual"></div>
+
+  <!-- ===== ترتيب الملفات مهم، لا تغيره ===== -->
+  <script src="js/settings.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/icons.js"></script>
+  <script src="js/order.js"></script>
+  <script src="js/showroom.js"></script>
+</body>
+</html>
